@@ -68,39 +68,6 @@ a {
   will-change: left, top;
 }
 
-.bg-spider {
-  position: fixed;
-  z-index: 0;
-  pointer-events: none;
-  user-select: none;
-  opacity: 0.085;
-  filter: brightness(0.55) contrast(1.2) blur(2px);
-}
-
-.sp-tl {
-  top: -35px;
-  left: -45px;
-  width: 360px;
-  animation: driftA 18s ease-in-out infinite alternate;
-}
-
-.sp-br {
-  bottom: -45px;
-  right: -50px;
-  width: 380px;
-  animation: driftB 22s ease-in-out infinite alternate;
-}
-
-@keyframes driftA {
-  from { transform: translate(0, 0) rotate(0deg); }
-  to   { transform: translate(22px, 32px) rotate(10deg); }
-}
-
-@keyframes driftB {
-  from { transform: translate(0, 0) rotate(0deg); }
-  to   { transform: translate(-26px, -22px) rotate(-10deg); }
-}
-
 .page {
   position: relative;
   z-index: 2;
@@ -432,9 +399,5 @@ a {
 
   .cap-grid {
     grid-template-columns: 1fr;
-  }
-
-  .bg-spider {
-    max-width: 210px;
   }
 }
