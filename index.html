@@ -51,19 +51,14 @@
           "https://t.me/Mahamad_122"
         ],
         "knowsAbout": [
-          "Software Engineering",
-          "Security Research",
+          "Java",
+          "PHP",
+          "Node.js",
+          "Python",
+          "Network Safety",
           "Vulnerability Assessment",
           "OSINT",
-          "Python",
-          "Go",
-          "C",
-          "C++",
-          "C#",
-          "Java",
-          "JavaScript",
-          "Procedural ASCII Art",
-          "Data Structures and Algorithms"
+          "Procedural ASCII Art"
         ]
       },
       {
@@ -124,7 +119,6 @@
       <div class="mark">aGsx<span>.</span> <small>@aGsx-bit</small></div>
       <div class="mast-right">
         <span class="edition">Index · Software &amp; Security · Kurdistan</span>
-        <button class="ctrl-btn" id="pauseBtn" type="button">[ascii: on]</button>
       </div>
     </header>
 
@@ -148,7 +142,6 @@
 
         <div class="aside-links">
           <div><span>GitHub</span><a href="https://github.com/aGsx-bit" rel="me noopener noreferrer" target="_blank">github.com/aGsx-bit</a></div>
-          <div><span>Web App</span><a href="https://agsx-ds.pages.dev/" rel="me noopener noreferrer" target="_blank">agsx-ds.pages.dev</a></div>
           <div><span>Telegram</span><a href="https://t.me/Mahamad_122" rel="me noopener noreferrer" target="_blank">@Mahamad_122</a></div>
           <div><span>Discord</span><span>mahamad_xoshnaw</span></div>
           <div><span>Email</span><a href="mailto:mahamad.agsx@gmail.com" rel="me">mahamad.agsx@gmail.com</a></div>
@@ -235,11 +228,11 @@
         <div class="cap-grid">
           <div>
             <h3>Languages</h3>
-            <p>C, C++, C#, Java, Go, PHP, Python, JavaScript, SQL, PowerShell, Bash, x86 Assembly, HTML, CSS, LaTeX.</p>
+            <p>Java, PHP, Node.js, Python.</p>
           </div>
           <div>
             <h3>Security &amp; Recon</h3>
-            <p>Network safety, vulnerability assessment, static and dynamic app recon, OSINT tooling.</p>
+            <p>Network safety, vulnerability assessment, OSINT.</p>
           </div>
           <div>
             <h3>Networking &amp; Hardware</h3>
@@ -275,8 +268,6 @@
     const canvas = document.getElementById('shader');
     const ctx = canvas.getContext('2d');
     const ramp = ' .:-=+*#%@';
-    const pauseBtn = document.getElementById('pauseBtn');
-    let paused = false;
     let t = 0;
     let cols = 0;
     let rows = 0;
@@ -294,16 +285,10 @@
     window.addEventListener('resize', resize);
     resize();
 
-    pauseBtn.addEventListener('click', () => {
-      paused = !paused;
-      pauseBtn.textContent = paused ? '[ascii: off]' : '[ascii: on]';
-      if (paused) ctx.clearRect(0, 0, canvas.width, canvas.height);
-    });
-
     let lastFrame = 0;
     function tick(now) {
       requestAnimationFrame(tick);
-      if (paused || now - lastFrame < 33) return;
+      if (now - lastFrame < 33) return;
       lastFrame = now;
       t += 0.028;
 
@@ -342,7 +327,7 @@
       help: 'Commands: whoami | ls | stack | open <sentinel|ds|hunter|blackhole|snow|bday> | clear',
       whoami: 'Mahamad (aGsx / @aGsx-bit) — Software Engineering & Security Research',
       ls: '01 aGsx-sentinel      02 agsx-ds.pages.dev   03 TelegramHunter\n04 blackhole-ascii    05 snow-couple-ascii   06 happy-birthday-ascii',
-      stack: 'C, C++, C#, Java, Go, PHP, Python, JS, SQL, ASM, Bash · Security & Cisco Net'
+      stack: 'Java, PHP, Node.js, Python · Network safety, vulnerability assessment, OSINT'
     };
     const links = {
       sentinel: 'https://github.com/aGsx-bit/aGsx-sentinel',
