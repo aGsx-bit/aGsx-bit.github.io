@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://agsx-bit.github.io/sitemap.xml
