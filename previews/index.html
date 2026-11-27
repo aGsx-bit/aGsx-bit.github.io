@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <title>aGsx — Style Switcher (1–5)</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: #0a0a0d;
+      color: #e8e6f0;
+      font-family: ui-monospace, Consolas, monospace;
+      display: flex;
+      flex-direction: column;
+    }
+    .bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding: 0.5rem 0.9rem;
+      background: #111116;
+      border-bottom: 1px solid #262632;
+      font-size: 12.5px;
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .tab {
+      background: #181820;
+      color: #b7b3c9;
+      border: 1px solid #2e2e3d;
+      padding: 0.3rem 0.7rem;
+      font: inherit;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .tab:hover { border-color: #9a5fd1; color: #ffffff; }
+    .tab.active {
+      background: #662D91;
+      border-color: #9a5fd1;
+      color: #ffffff;
+    }
+    .open-link {
+      color: #a46de0;
+      text-decoration: none;
+      font-size: 12px;
+    }
+    .open-link:hover { text-decoration: underline; }
+    iframe {
+      flex: 1;
+      width: 100%;
+      border: none;
+      background: #000000;
+    }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-src="1-man.html">1. man agsx(1)</button>
+      <button class="tab" data-src="2-ascii.html">2. ASCII + Shell</button>
+      <button class="tab" data-src="3-tui.html">3. TUI Panes</button>
+      <button class="tab" data-src="4-blueprint.html">4. Blueprint</button>
+      <button class="tab" data-src="5-editorial.html">5. Swiss Paper</button>
+      <button class="tab" data-src="/">0. Current Saved</button>
+    </div>
+    <a class="open-link" id="directLink" href="1-man.html" target="_blank" rel="noopener noreferrer">open tab ↗</a>
+  </div>
+  <iframe id="frame" src="1-man.html" title="aGsx style preview"></iframe>
+  <script>
+    const frame = document.getElementById('frame');
+    const direct = document.getElementById('directLink');
+    const buttons = document.querySelectorAll('.tab');
+    function selectTab(btn) {
+      buttons.forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      const src = btn.dataset.src;
+      frame.src = src;
+      direct.href = src;
+    }
+    buttons.forEach((b) => b.addEventListener('click', () => selectTab(b)));
+    document.addEventListener('keydown', (e) => {
+      const idx = ['1', '2', '3', '4', '5', '0'].indexOf(e.key);
+      if (idx !== -1 && buttons[idx]) selectTab(buttons[idx]);
+    });
+  </script>
+</body>
+</html>
