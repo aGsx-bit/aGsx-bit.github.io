@@ -18,6 +18,11 @@
   box-sizing: border-box;
 }
 
+html,
+body {
+  cursor: url('/assets/cursor/normal.cur'), auto !important;
+}
+
 html {
   background: var(--bg);
   scroll-behavior: smooth;
@@ -37,6 +42,34 @@ body {
 a {
   color: inherit;
   text-decoration: none;
+}
+
+p,
+h1,
+h2,
+h3,
+h4,
+span,
+li,
+blockquote,
+input {
+  cursor: url('/assets/cursor/text.cur'), text !important;
+}
+
+a,
+a *,
+button,
+button *,
+[role="button"] {
+  cursor: url('/assets/cursor/select.cur'), pointer !important;
+}
+
+.waiting {
+  cursor: url('/assets/cursor/waiting.cur'), wait !important;
+}
+
+.move {
+  cursor: url('/assets/cursor/move.cur'), move !important;
 }
 
 ::selection {
