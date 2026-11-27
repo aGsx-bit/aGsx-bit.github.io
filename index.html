@@ -3,22 +3,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mahamad (aGsx / aGsx-bit) — Developer &amp; Security Research</title>
-  <meta name="description" content="Mahamad (aGsx / aGsx-bit) — Software engineering, security research, autonomous pentesting (aGsx-sentinel), TelegramHunter, Data Structure Explorer, and procedural ASCII art.">
-  <meta name="keywords" content="aGsx, aGsx-bit, Mahamad, aGsx GitHub, aGsx-sentinel, TelegramHunter, blackhole-ascii, snow-couple-ascii, happy-birthday-ascii, agsx-ds, procedural ascii art, cybersecurity, osint">
+  <title>Mahamad (aGsx / aGsx-bit) — Software Engineering &amp; Security Research</title>
+  <meta name="description" content="Mahamad (aGsx / aGsx-bit) — Software engineering, security research, autonomous pentesting (aGsx-sentinel), TelegramHunter, Data Structure Explorer, and pure-code procedural ASCII art.">
+  <meta name="keywords" content="aGsx, aGsx-bit, Mahamad, Kurdistan, aGsx GitHub, aGsx-sentinel, TelegramHunter, blackhole-ascii, snow-couple-ascii, happy-birthday-ascii, agsx-ds, cybersecurity, osint">
   <meta name="author" content="Mahamad (aGsx)">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
-  <meta name="theme-color" content="#662D91">
+  <meta name="theme-color" content="#000000">
   <link rel="canonical" href="https://agsx-bit.github.io/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://agsx-bit.github.io/">
   <meta property="og:site_name" content="aGsx — Mahamad">
   <meta property="og:title" content="Mahamad (aGsx / aGsx-bit)">
-  <meta property="og:description" content="Software engineering, security research, OSINT tooling, and procedural ASCII art by Mahamad (aGsx / @aGsx-bit).">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:description" content="Real knowledge comes from breaking systems and building them back better.">
+  <meta property="og:image" content="https://agsx-bit.github.io/assets/avatar.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Mahamad (aGsx / aGsx-bit)">
-  <meta name="twitter:description" content="Security tooling, OSINT, Data Structure Explorer, and procedural ASCII art by Mahamad (aGsx / @aGsx-bit).">
+  <meta name="twitter:description" content="Software engineering, security research, OSINT tooling, and procedural ASCII art.">
+  <meta name="twitter:image" content="https://agsx-bit.github.io/assets/avatar.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
   <script type="application/ld+json">
   {
@@ -29,7 +34,7 @@
         "@id": "https://agsx-bit.github.io/#website",
         "url": "https://agsx-bit.github.io/",
         "name": "aGsx — Mahamad (aGsx-bit)",
-        "description": "Developer index and open-source project directory for Mahamad (aGsx / aGsx-bit).",
+        "description": "Developer portfolio and open-source directory for Mahamad (aGsx / aGsx-bit).",
         "publisher": {
           "@id": "https://agsx-bit.github.io/#person"
         }
@@ -40,6 +45,7 @@
         "name": "Mahamad",
         "alternateName": ["aGsx", "aGsx-bit", "@aGsx-bit"],
         "url": "https://agsx-bit.github.io/",
+        "image": "https://agsx-bit.github.io/assets/avatar.jpg",
         "email": "mailto:mahamad.agsx@gmail.com",
         "jobTitle": "Software Engineer & Security Researcher",
         "sameAs": [
@@ -111,190 +117,191 @@
   </script>
 </head>
 <body>
-  <div class="wrap">
-    <header class="topbar">
-      <a class="prompt" href="/">
-        <span class="prompt-mark"></span>
-        <span>mahamad@aGsx-bit</span><span class="dim">:~</span>
-      </a>
-      <nav class="topnav" aria-label="Primary">
-        <a href="#projects">projects</a>
-        <a href="#spec">spec</a>
-        <a href="#links">links</a>
-        <a href="https://github.com/aGsx-bit" rel="me noopener noreferrer" target="_blank">github</a>
-      </nav>
-    </header>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
 
-    <main>
-      <section class="intro">
-        <div class="intro-head">
-          <div class="monogram" aria-hidden="true">
-            <span class="c tl"></span><span class="c tr"></span>
-            <span class="c bl"></span><span class="c br"></span>
-            aG
-          </div>
-          <div>
-            <h1>Mahamad <span class="purple">(aGsx)</span></h1>
-            <p class="subtitle">Software engineering · security research · procedural ASCII rendering</p>
-          </div>
-        </div>
-        <p class="bio">
-          Code and security tooling published at <a href="https://github.com/aGsx-bit" rel="me noopener noreferrer" target="_blank">github.com/aGsx-bit</a>.
-          Work spans autonomous vulnerability auditing, Telegram OSINT utilities, bilingual CS visualizers, and pure-NumPy terminal/Tkinter ASCII shaders.
+  <nav class="floating-nav" aria-label="Quick Navigation">
+    <a class="nav-pill" href="#projects">Projects</a>
+    <a class="nav-pill subtle" href="https://github.com/aGsx-bit" rel="me noopener noreferrer" target="_blank">@aGsx-bit</a>
+  </nav>
+
+  <header class="hero">
+    <img src="/assets/spider-0.webp" class="bg-decorator drift sp-hero-tl" alt="" aria-hidden="true">
+    <img src="/assets/spider-1.webp" class="bg-decorator drift-slow sp-hero-br" alt="" aria-hidden="true">
+    <div class="hero-vignette" aria-hidden="true"></div>
+
+    <div class="hero-core">
+      <div class="avatar-wrap">
+        <img src="/assets/avatar.jpg" alt="Mahamad (aGsx)" class="avatar">
+      </div>
+      <h1 class="hero-name">Mahamad <span class="handle-bracket">(</span>a<span class="flicker-g">G</span>sx<span class="handle-bracket">)</span></h1>
+      <p class="hero-role">Software Engineering · Security Research · Procedural ASCII</p>
+      <div class="hero-meta">
+        <a href="https://github.com/aGsx-bit" rel="me noopener noreferrer" target="_blank">github.com/aGsx-bit</a>
+        <span class="dot-sep">/</span>
+        <a href="https://agsx-ds.pages.dev/" rel="me noopener noreferrer" target="_blank">agsx-ds.pages.dev</a>
+        <span class="dot-sep">/</span>
+        <a href="https://t.me/Mahamad_122" rel="me noopener noreferrer" target="_blank">@Mahamad_122</a>
+      </div>
+    </div>
+
+    <a class="scroll-hint" href="#projects" aria-label="Scroll to projects">scroll</a>
+  </header>
+
+  <main class="container">
+    <section id="projects" class="section rel-wrap">
+      <img src="/assets/spider-2.webp" class="bg-decorator drift sp-proj-l" alt="" aria-hidden="true">
+      <img src="/assets/spider-3.webp" class="bg-decorator drift-slow sp-proj-r" alt="" aria-hidden="true">
+
+      <h2 class="sec-heading">Projects</h2>
+      <div class="project-grid">
+        <article class="project-card">
+          <div class="card-meta">Go · Next.js · PostgreSQL</div>
+          <h3>aGsx-sentinel</h3>
+          <p>Autonomous LLM-powered penetration testing, vulnerability assessment, and security audit platform.</p>
+          <a class="card-btn" href="https://github.com/aGsx-bit/aGsx-sentinel" target="_blank" rel="noopener noreferrer">Open Repository</a>
+        </article>
+
+        <article class="project-card">
+          <div class="card-meta">JavaScript · Sorani Kurdish / EN</div>
+          <h3>aGsx Data Structure Explorer</h3>
+          <p>Interactive 15-chapter Data Structures and Algorithms visualizer with animated CPU/RAM traces, sandboxes, and compare labs.</p>
+          <a class="card-btn" href="https://agsx-ds.pages.dev/" rel="me noopener noreferrer" target="_blank">Open Live App</a>
+        </article>
+
+        <article class="project-card">
+          <div class="card-meta">Python · OSINT</div>
+          <h3>TelegramHunter</h3>
+          <p>Multi-account Telegram OSINT toolkit supporting message search, target capture, entity enumeration, link discovery, and JSON export.</p>
+          <a class="card-btn" href="https://github.com/aGsx-bit/TelegramHunter" target="_blank" rel="noopener noreferrer">Open Repository</a>
+        </article>
+
+        <article class="project-card">
+          <div class="card-meta">Python · NumPy · Tkinter</div>
+          <h3>blackhole-ascii</h3>
+          <p>Pure-code 32,768-particle 3D procedural ASCII black hole with relativistic lensing, beat-synced pulse, and Me &amp; You 3D edition.</p>
+          <a class="card-btn" href="https://github.com/aGsx-bit/blackhole-ascii" target="_blank" rel="noopener noreferrer">Open Repository</a>
+        </article>
+
+        <article class="project-card">
+          <div class="card-meta">Python · NumPy · Tkinter</div>
+          <h3>snow-couple-ascii</h3>
+          <p>30 FPS pure-code procedural ASCII snowman and snowgirl winter shader rendered from glyph math with zero media assets.</p>
+          <a class="card-btn" href="https://github.com/aGsx-bit/snow-couple-ascii" target="_blank" rel="noopener noreferrer">Open Repository</a>
+        </article>
+
+        <article class="project-card">
+          <div class="card-meta">Python · NumPy · Tkinter</div>
+          <h3>happy-birthday-ascii</h3>
+          <p>30 FPS pure-code procedural ASCII birthday cake and animated typography celebration rendered live via custom glyph atlas.</p>
+          <a class="card-btn" href="https://github.com/aGsx-bit/happy-birthday-ascii" target="_blank" rel="noopener noreferrer">Open Repository</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="quote-band rel-wrap">
+      <img src="/assets/spider-3.webp" class="bg-decorator sp-quote-center" alt="" aria-hidden="true">
+      <div class="quote-inner">
+        <p>&ldquo;Real knowledge comes from <strong>breaking systems</strong> and building them back better.&rdquo;</p>
+        <div class="quote-rule"></div>
+      </div>
+    </section>
+
+    <section id="about" class="glass-panel rel-wrap">
+      <img src="/assets/spider-0.webp" class="bg-decorator drift sp-glass-bg" alt="" aria-hidden="true">
+      <div class="glass-content">
+        <h2 class="sec-heading">About Me</h2>
+        <div class="tag-badge">HANDLE: @aGsx-bit · UNDERGROUND_TO_GRAY</div>
+        <p class="about-copy">
+          Self-taught. Quiet. System-focused. I study how systems behave under pressure, test their limits,
+          control the flow, and rebuild tools cleaner and stronger.
         </p>
-        <div class="quickbar">
-          <a class="qlink primary" href="https://github.com/aGsx-bit" rel="me noopener noreferrer" target="_blank">github.com/aGsx-bit</a>
-          <a class="qlink" href="https://agsx-ds.pages.dev/" rel="me noopener noreferrer" target="_blank">agsx-ds.pages.dev</a>
-          <a class="qlink" href="https://t.me/Mahamad_122" rel="me noopener noreferrer" target="_blank">t.me/Mahamad_122</a>
+
+        <div class="terminal">
+          <div class="terminal-top">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+            <span class="term-title">mahamad@aGsx-bit:~</span>
+          </div>
+          <div class="terminal-body">
+            <div>&gt; identity: Mahamad (aGsx / @aGsx-bit)</div>
+            <div>&gt; region: Kurdistan</div>
+            <div>&gt; focus: security research / OSINT / automation / procedural ASCII</div>
+            <div>&gt; languages: Kurdish, English, Arabic, Russian</div>
+            <div>&gt; status: building...</div>
+          </div>
         </div>
-      </section>
 
-      <section id="projects" class="block">
-        <div class="block-head">
-          <h2>01 / Projects</h2>
-          <span class="meta">6 public items</span>
+        <div class="inner-static-head">08 // Inner Static — Built with noise in the system</div>
+        <div class="static-pills">
+          <span class="static-pill">Insomnia</span>
+          <span class="static-pill">Depression</span>
+          <span class="static-pill">Schizophrenia</span>
+          <span class="static-pill">Amnesia</span>
         </div>
-        <ul class="index-list">
-          <li class="index-row">
-            <span class="idx">01</span>
-            <div class="row-main">
-              <div class="row-title">
-                <a href="https://github.com/aGsx-bit/aGsx-sentinel" target="_blank" rel="noopener noreferrer">aGsx-sentinel</a>
-                <span class="lang">Go · Next.js · PostgreSQL</span>
-              </div>
-              <p>Autonomous LLM-powered penetration testing, vulnerability assessment, and security audit platform.</p>
-            </div>
-            <a class="row-action" href="https://github.com/aGsx-bit/aGsx-sentinel" target="_blank" rel="noopener noreferrer">repo</a>
-          </li>
+      </div>
+    </section>
 
-          <li class="index-row">
-            <span class="idx">02</span>
-            <div class="row-main">
-              <div class="row-title">
-                <a href="https://agsx-ds.pages.dev/" rel="me noopener noreferrer" target="_blank">aGsx Data Structure Explorer</a>
-                <span class="lang">JS · Sorani Kurdish / EN</span>
-              </div>
-              <p>15-chapter interactive DS&amp;A visualizer with CPU/RAM step traces, sandboxes, and complexity labs.</p>
-            </div>
-            <a class="row-action" href="https://agsx-ds.pages.dev/" rel="me noopener noreferrer" target="_blank">live</a>
-          </li>
-
-          <li class="index-row">
-            <span class="idx">03</span>
-            <div class="row-main">
-              <div class="row-title">
-                <a href="https://github.com/aGsx-bit/TelegramHunter" target="_blank" rel="noopener noreferrer">TelegramHunter</a>
-                <span class="lang">Python · OSINT</span>
-              </div>
-              <p>Multi-account Telegram OSINT toolkit for message search, entity enumeration, link extraction, and JSON export.</p>
-            </div>
-            <a class="row-action" href="https://github.com/aGsx-bit/TelegramHunter" target="_blank" rel="noopener noreferrer">repo</a>
-          </li>
-
-          <li class="index-row">
-            <span class="idx">04</span>
-            <div class="row-main">
-              <div class="row-title">
-                <a href="https://github.com/aGsx-bit/blackhole-ascii" target="_blank" rel="noopener noreferrer">blackhole-ascii</a>
-                <span class="lang">Python · NumPy · Tkinter</span>
-              </div>
-              <p>Pure-code 32,768-particle 3D ASCII black hole with gravitational lensing, heartbeat pulse, and 3D Me &amp; You edition.</p>
-            </div>
-            <a class="row-action" href="https://github.com/aGsx-bit/blackhole-ascii" target="_blank" rel="noopener noreferrer">repo</a>
-          </li>
-
-          <li class="index-row">
-            <span class="idx">05</span>
-            <div class="row-main">
-              <div class="row-title">
-                <a href="https://github.com/aGsx-bit/snow-couple-ascii" target="_blank" rel="noopener noreferrer">snow-couple-ascii</a>
-                <span class="lang">Python · NumPy · Tkinter</span>
-              </div>
-              <p>30 FPS procedural ASCII snowman &amp; snowgirl shader animation with zero video or image backing assets.</p>
-            </div>
-            <a class="row-action" href="https://github.com/aGsx-bit/snow-couple-ascii" target="_blank" rel="noopener noreferrer">repo</a>
-          </li>
-
-          <li class="index-row">
-            <span class="idx">06</span>
-            <div class="row-main">
-              <div class="row-title">
-                <a href="https://github.com/aGsx-bit/happy-birthday-ascii" target="_blank" rel="noopener noreferrer">happy-birthday-ascii</a>
-                <span class="lang">Python · NumPy · Tkinter</span>
-              </div>
-              <p>30 FPS pure-code procedural ASCII birthday cake and animated typography rendered via glyph atlas.</p>
-            </div>
-            <a class="row-action" href="https://github.com/aGsx-bit/happy-birthday-ascii" target="_blank" rel="noopener noreferrer">repo</a>
-          </li>
-        </ul>
-      </section>
-
-      <section id="spec" class="block">
-        <div class="block-head">
-          <h2>02 / Environment</h2>
-          <span class="meta">system &amp; stack</span>
+    <section id="skills" class="section rel-wrap">
+      <img src="/assets/spider-1.webp" class="bg-decorator drift-slow sp-skills-l" alt="" aria-hidden="true">
+      <div class="cap-grid">
+        <div class="cap-col">
+          <h3>Security &amp; Recon</h3>
+          <ul>
+            <li>Vulnerability Assessment &amp; Auditing</li>
+            <li>Static &amp; Dynamic App Recon</li>
+            <li>Telegram OSINT &amp; Automation Cores</li>
+            <li>Network Safety &amp; Process Monitoring</li>
+          </ul>
         </div>
-        <dl class="kv">
-          <div>
-            <dt>languages</dt>
-            <dd>C, C++, C#, Java, Go, PHP, Python, JavaScript, SQL, PowerShell, Bash, x86 Assembly, HTML, CSS, LaTeX</dd>
-          </div>
-          <div>
-            <dt>security</dt>
-            <dd>Network Safety, Vulnerability Assessment, App Recon, Static &amp; Dynamic Auditing, OSINT</dd>
-          </div>
-          <div>
-            <dt>infra &amp; hw</dt>
-            <dd>Cisco Routing &amp; Switching, Network Architecture, Circuitry, Power Distribution, Hardware Repair</dd>
-          </div>
-          <div>
-            <dt>spoken</dt>
-            <dd>Kurdish, English, Arabic, Russian</dd>
-          </div>
-        </dl>
-      </section>
-
-      <section id="links" class="block">
-        <div class="block-head">
-          <h2>03 / Links</h2>
-          <span class="meta">verified endpoints</span>
+        <div class="cap-col">
+          <h3>Languages &amp; Systems</h3>
+          <ul>
+            <li>Python, Go, C, C++, C#, Java, PHP, JS</li>
+            <li>SQL, PowerShell, Bash, x86 Assembly</li>
+            <li>HTML, CSS, LaTeX, Regex</li>
+            <li>NumPy / Tkinter Procedural Shaders</li>
+          </ul>
         </div>
-        <dl class="kv compact">
-          <div>
-            <dt>github</dt>
-            <dd><a href="https://github.com/aGsx-bit" rel="me noopener noreferrer" target="_blank">https://github.com/aGsx-bit</a></dd>
-          </div>
-          <div>
-            <dt>profile repo</dt>
-            <dd><a href="https://github.com/aGsx-bit/aGsx-bit" rel="noopener noreferrer" target="_blank">https://github.com/aGsx-bit/aGsx-bit</a></dd>
-          </div>
-          <div>
-            <dt>web app</dt>
-            <dd><a href="https://agsx-ds.pages.dev/" rel="me noopener noreferrer" target="_blank">https://agsx-ds.pages.dev/</a></dd>
-          </div>
-          <div>
-            <dt>telegram</dt>
-            <dd><a href="https://t.me/Mahamad_122" rel="me noopener noreferrer" target="_blank">@Mahamad_122</a></dd>
-          </div>
-          <div>
-            <dt>discord</dt>
-            <dd>mahamad_xoshnaw</dd>
-          </div>
-          <div>
-            <dt>email</dt>
-            <dd><a href="mailto:mahamad.agsx@gmail.com" rel="me">mahamad.agsx@gmail.com</a></dd>
-          </div>
-        </dl>
-      </section>
-    </main>
+        <div class="cap-col">
+          <h3>Infrastructure &amp; Hardware</h3>
+          <ul>
+            <li>Cisco Routing &amp; Switching</li>
+            <li>Network Architecture &amp; Cabling</li>
+            <li>Circuitry &amp; Power Distribution</li>
+            <li>Storage &amp; Hardware Repair</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
 
-    <footer class="foot">
-      <span>&copy; 2026 Mahamad (aGsx / @aGsx-bit)</span>
-      <span class="foot-links">
-        <a href="/sitemap.xml">sitemap.xml</a>
-        <a href="/robots.txt">robots.txt</a>
-      </span>
-    </footer>
-  </div>
+  <footer class="site-footer rel-wrap">
+    <img src="/assets/spider-2.webp" class="bg-decorator drift-slow sp-foot-r" alt="" aria-hidden="true">
+    <div class="container footer-inner">
+      <div class="footer-links">
+        <a href="https://github.com/aGsx-bit" rel="me noopener noreferrer" target="_blank">GitHub</a>
+        <a href="https://agsx-ds.pages.dev/" rel="me noopener noreferrer" target="_blank">Data Structure Explorer</a>
+        <a href="https://t.me/Mahamad_122" rel="me noopener noreferrer" target="_blank">Telegram (@Mahamad_122)</a>
+        <a href="mailto:mahamad.agsx@gmail.com" rel="me">mahamad.agsx@gmail.com</a>
+        <span>Discord: mahamad_xoshnaw</span>
+      </div>
+      <p class="copyright">&copy; 2026 Mahamad (aGsx / @aGsx-bit) · Kurdistan · <a href="/sitemap.xml">sitemap.xml</a> · <a href="/robots.txt">robots.txt</a></p>
+    </div>
+  </footer>
+
+  <script>
+    const glow = document.getElementById('cursorGlow');
+    if (window.matchMedia('(pointer: fine)').matches) {
+      document.addEventListener('mousemove', (e) => {
+        glow.style.opacity = '1';
+        glow.style.left = e.clientX + 'px';
+        glow.style.top = e.clientY + 'px';
+      });
+      document.addEventListener('mouseleave', () => {
+        glow.style.opacity = '0';
+      });
+    }
+  </script>
 </body>
 </html>
