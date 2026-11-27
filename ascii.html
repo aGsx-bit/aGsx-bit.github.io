@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>Mahamad (aGsx / aGsx-bit) — ASCII Shader Switcher (1–6)</title>
+  <title>Mahamad (aGsx / aGsx-bit) — ASCII Background Switcher</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="stylesheet" href="/styles.css">
   <style>
@@ -17,8 +17,8 @@
       display: flex;
       flex-wrap: nowrap;
       align-items: center;
-      gap: 0.3rem;
-      padding: 0.4rem 0.55rem;
+      gap: 0.35rem;
+      padding: 0.42rem 0.6rem;
       background: rgba(11, 11, 16, 0.94);
       border: 1px solid #383547;
       backdrop-filter: blur(8px);
@@ -39,7 +39,7 @@
       border: 1px solid #2b2938;
       font: inherit;
       font-size: 11px;
-      padding: 0.2rem 0.48rem;
+      padding: 0.22rem 0.55rem;
       cursor: pointer;
       white-space: nowrap;
     }
@@ -197,12 +197,8 @@
 
   <div class="shader-bar" id="shaderBar" role="toolbar" aria-label="ASCII background switcher">
     <span class="lbl">ASCII:</span>
-    <button class="sh-btn" data-mode="1" type="button">1. Nebula Stars</button>
-    <button class="sh-btn" data-mode="2" type="button">2. 3D Torus</button>
-    <button class="sh-btn" data-mode="3" type="button">3. Cyber Grid</button>
-    <button class="sh-btn" data-mode="4" type="button">4. Liquid Wave</button>
-    <button class="sh-btn" data-mode="5" type="button">5. Hex Rain</button>
-    <button class="sh-btn active" data-mode="6" type="button">6. Black Hole</button>
+    <button class="sh-btn active" data-mode="1" type="button">1. Black Hole</button>
+    <button class="sh-btn" data-mode="2" type="button">2. Hex Rain</button>
     <button class="sh-btn" data-mode="0" type="button">0. Current Ring</button>
   </div>
 
@@ -224,21 +220,99 @@
     const ramp = " .'`^\",:;Il!i><~+_-?][}{1)(|\\/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$";
     const shortRamp = ' .:-=+*#%@';
     const rainChars = '01aGsx*+#.:=<>|/';
-    let mode = 6;
+    let mode = 1;
     let t = 0;
     let cols = 0;
     let rows = 0;
-    const cw = 10;
-    const ch = 17;
+    const cw = 9;
+    const ch = 15;
     let drops = [];
-    let torusA = 0.7;
-    let torusB = 0.4;
+
+    let accB = new Float32Array(0);
+    let accR = new Float32Array(0);
+    let accG = new Float32Array(0);
+    let accBl = new Float32Array(0);
+    let smoothB = new Float32Array(0);
+
+    const NBH = 5600;
+    const bhR = new Float32Array(NBH);
+    const bhAng = new Float32Array(NBH);
+    const bhOmega = new Float32Array(NBH);
+    const bhZ = new Float32Array(NBH);
+    const bhBri = new Float32Array(NBH);
+    const bhColR = new Float32Array(NBH);
+    const bhColG = new Float32Array(NBH);
+    const bhColB = new Float32Array(NBH);
+    const bhStar = new Uint8Array(NBH);
+    const bayer = [0, 0.5, 0.75, 0.25];
+
+    (function initBlackHoleParticles() {
+      let seed = 19681;
+      function rnd() {
+        seed = (seed * 1664525 + 1013904223) >>> 0;
+        return seed / 4294967296;
+      }
+      function gauss() {
+        const u1 = Math.max(1e-6, rnd());
+        const u2 = rnd();
+        return Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2);
+      }
+      function lerpC(a, b, k) {
+        return a + (b - a) * k;
+      }
+      for (let i = 0; i < NBH; i++) {
+        const isSt = rnd() < 0.08;
+        bhStar[i] = isSt ? 1 : 0;
+        const ur = rnd();
+        const rBase = isSt
+          ? 0.95 + 2.2 * Math.pow(ur, 0.65)
+          : 0.28 + 0.86 * Math.pow(ur, 0.74);
+        bhR[i] = rBase;
+        const arm = i % 3;
+        const inRing = rBase < 0.42 || rnd() < 0.14;
+        const aSpiral = inRing
+          ? rnd() * Math.PI * 2
+          : arm * ((Math.PI * 2) / 3) + 3.2 * Math.log(rBase + 0.16) + gauss() * 0.21;
+        bhAng[i] = aSpiral;
+        bhOmega[i] = isSt ? 0.05 + 0.04 * rnd() : 0.45 + 0.75 / Math.pow(rBase + 0.22, 0.85);
+        bhZ[i] = isSt
+          ? (rnd() * 2 - 1) * 1.15
+          : gauss() * 0.016 * (0.3 + 0.7 * Math.min(1, rBase / 1.1));
+        bhBri[i] = isSt ? 0.35 + 0.45 * rnd() : 0.65 + 0.65 * rnd();
+
+        const u = Math.min(1, Math.max(0, (rBase - 0.28) / 0.82));
+        let cr, cg, cb;
+        if (isSt) {
+          const pick = rnd();
+          if (pick < 0.55) { cr = 235; cg = 230; cb = 255; }
+          else { cr = 186; cg = 148; cb = 245; }
+        } else if (u < 0.2) {
+          const k = u / 0.2;
+          cr = 255;
+          cg = lerpC(228, 182, k);
+          cb = lerpC(186, 138, k);
+        } else if (u < 0.55) {
+          const k = (u - 0.2) / 0.35;
+          cr = lerpC(255, 192, k);
+          cg = lerpC(182, 112, k);
+          cb = lerpC(138, 245, k);
+        } else {
+          const k = (u - 0.55) / 0.45;
+          cr = lerpC(192, 102, k);
+          cg = lerpC(112, 45, k);
+          cb = lerpC(245, 145, k);
+        }
+        bhColR[i] = cr;
+        bhColG[i] = cg;
+        bhColB[i] = cb;
+      }
+    })();
 
     function initDrops() {
       drops = Array.from({ length: cols }, (_, x) => ({
         y: Math.random() * rows,
         speed: 0.16 + ((x * 37) % 13) * 0.025,
-        len: 8 + (x % 14),
+        len: 9 + (x % 15),
         seed: (x * 73) % 17
       }));
     }
@@ -248,7 +322,13 @@
       canvas.height = window.innerHeight;
       cols = Math.ceil(canvas.width / cw);
       rows = Math.ceil(canvas.height / ch);
-      ctx.font = '13px ui-monospace, Consolas, monospace';
+      const n = cols * rows;
+      accB = new Float32Array(n);
+      accR = new Float32Array(n);
+      accG = new Float32Array(n);
+      accBl = new Float32Array(n);
+      smoothB = new Float32Array(n);
+      ctx.font = '12px ui-monospace, Consolas, monospace';
       ctx.textBaseline = 'top';
       initDrops();
     }
@@ -256,17 +336,18 @@
     resize();
 
     function drawCurrentRing() {
+      const aspect = cw / ch;
       const cx = cols * 0.78;
       const cy = rows * 0.42;
       for (let y = 0; y < rows; y++) {
         for (let x = 0; x < cols; x++) {
-          const dx = (x - cx) * 0.56;
+          const dx = (x - cx) * aspect;
           const dy = y - cy;
           const r = Math.hypot(dx, dy);
-          if (r < 4.5) continue;
+          if (r < 5.0) continue;
           const ang = Math.atan2(dy, dx);
-          const ring = Math.exp(-Math.pow((r - 12.0) / 4.0, 2)) * 0.75;
-          const swirl = Math.sin(ang * 3.0 - r * 0.35 + t * 1.8) * 0.5 + 0.5;
+          const ring = Math.exp(-Math.pow((r - 13.5) / 4.4, 2)) * 0.75;
+          const swirl = Math.sin(ang * 3.0 - r * 0.32 + t * 1.8) * 0.5 + 0.5;
           const star = Math.sin(x * 12.9898 + y * 78.233) * 43758.5453;
           const frac = star - Math.floor(star);
           const bgStar = frac > 0.993 ? 0.38 * (0.6 + 0.4 * Math.sin(t * 2 + x)) : 0;
@@ -277,131 +358,6 @@
           if (chOut === ' ') continue;
           const alpha = Math.min(0.45, v * 0.48);
           ctx.fillStyle = v > 0.65 ? `rgba(168,110,224,${alpha})` : `rgba(102,45,145,${alpha})`;
-          ctx.fillText(chOut, x * cw, y * ch);
-        }
-      }
-    }
-
-    function drawNebulaStars() {
-      for (let y = 0; y < rows; y++) {
-        for (let x = 0; x < cols; x++) {
-          const nx = x * 0.075;
-          const ny = y * 0.13;
-          const wave = Math.sin(nx + t * 0.7) * Math.cos(ny - t * 0.5)
-            + Math.sin((nx + ny) * 0.7 - t * 0.9) * 0.55;
-          const neb = Math.max(0, (wave + 0.35) * 0.36);
-          const hash = Math.sin(x * 12.9898 + y * 78.233) * 43758.5453;
-          const frac = hash - Math.floor(hash);
-          const isStar = frac > 0.991;
-          if (isStar) {
-            const tw = 0.45 + 0.55 * Math.sin(t * 2.6 + frac * 100);
-            ctx.fillStyle = `rgba(216,192,248,${0.32 + tw * 0.45})`;
-            ctx.fillText(frac > 0.997 ? '*' : '.', x * cw, y * ch);
-          } else if (neb > 0.14) {
-            const idx = Math.min(shortRamp.length - 1, Math.floor(neb * shortRamp.length));
-            const chOut = shortRamp[idx];
-            if (chOut !== ' ') {
-              ctx.fillStyle = `rgba(102,45,145,${Math.min(0.38, neb * 0.44)})`;
-              ctx.fillText(chOut, x * cw, y * ch);
-            }
-          }
-        }
-      }
-    }
-
-    function drawTorus() {
-      torusA += 0.045;
-      torusB += 0.026;
-      const zbuf = new Float32Array(cols * rows);
-      const out = new Int16Array(cols * rows).fill(-1);
-      const cx = cols > 125 ? Math.min(cols * 0.84, cols * 0.5 + 540 / cw + 28) : cols * 0.74;
-      const cy = rows * 0.45;
-      const scaleX = Math.min(cols * 0.165, 23);
-      const scaleY = scaleX * 0.56;
-      const cA = Math.cos(torusA), sA = Math.sin(torusA);
-      const cB = Math.cos(torusB), sB = Math.sin(torusB);
-
-      for (let th = 0; th < 6.283; th += 0.09) {
-        const ct = Math.cos(th), st = Math.sin(th);
-        for (let ph = 0; ph < 6.283; ph += 0.04) {
-          const cp = Math.cos(ph), sp = Math.sin(ph);
-          const h = ct + 2.05;
-          const D = 1 / (sp * h * sA + st * cA + 5.2);
-          const u = sp * h * cA - st * sA;
-          const xp = Math.floor(cx + scaleX * D * (cp * h * cB - u * sB));
-          const yp = Math.floor(cy + scaleY * D * (cp * h * sB + u * cB));
-          if (xp < 0 || xp >= cols || yp < 0 || yp >= rows) continue;
-          const idx = xp + cols * yp;
-          const L = 8 * ((st * sA - sp * ct * cA) * cB - sp * ct * sA - st * cA - cp * ct * sB);
-          if (D > zbuf[idx]) {
-            zbuf[idx] = D;
-            out[idx] = Math.max(0, Math.min(11, Math.floor(L)));
-          }
-        }
-      }
-      const donutChars = '.,-~:;=!*#$@';
-      for (let y = 0; y < rows; y++) {
-        for (let x = 0; x < cols; x++) {
-          const lv = out[x + cols * y];
-          if (lv < 0) continue;
-          const bright = lv / 11;
-          ctx.fillStyle = bright > 0.58
-            ? `rgba(182,125,242,${0.25 + bright * 0.48})`
-            : `rgba(102,45,145,${0.2 + bright * 0.42})`;
-          ctx.fillText(donutChars[lv], x * cw, y * ch);
-        }
-      }
-    }
-
-    function drawCyberGrid() {
-      const horizon = Math.floor(rows * 0.38);
-      for (let y = 0; y < rows; y++) {
-        for (let x = 0; x < cols; x++) {
-          if (y < horizon) {
-            const hash = Math.sin(x * 19.31 + y * 47.17) * 43758.5453;
-            const frac = hash - Math.floor(hash);
-            if (frac > 0.994) {
-              ctx.fillStyle = 'rgba(180,150,235,0.45)';
-              ctx.fillText('.', x * cw, y * ch);
-            } else if (y === horizon - 1) {
-              ctx.fillStyle = 'rgba(168,110,224,0.38)';
-              ctx.fillText('_', x * cw, y * ch);
-            }
-            continue;
-          }
-          const depth = (y - horizon + 1) / (rows - horizon + 1);
-          const worldZ = 1.6 / (depth + 0.08) + t * 2.4;
-          const worldX = ((x - cols * 0.5) / (cols * 0.5)) * (1.8 / (depth + 0.12));
-          const gx = Math.abs((worldX % 1 + 1) % 1 - 0.5);
-          const gz = Math.abs((worldZ % 1 + 1) % 1 - 0.5);
-          const onLine = gx > 0.44 || gz > 0.44;
-          if (!onLine) continue;
-          const alpha = Math.min(0.45, depth * 0.52);
-          ctx.fillStyle = gx > 0.44 && gz > 0.44
-            ? `rgba(182,125,242,${alpha + 0.12})`
-            : `rgba(102,45,145,${alpha})`;
-          ctx.fillText(gx > 0.44 && gz > 0.44 ? '+' : (gz > 0.44 ? '-' : '|'), x * cw, y * ch);
-        }
-      }
-    }
-
-    function drawLiquidWave() {
-      for (let y = 0; y < rows; y++) {
-        for (let x = 0; x < cols; x++) {
-          const u = x * 0.095;
-          const v = y * 0.16;
-          const val = Math.sin(u + t * 1.1)
-            + Math.sin(v * 0.9 - t * 0.9)
-            + Math.sin((u + v) * 0.7 + t * 0.7)
-            + Math.sin(Math.hypot(u - cols * 0.075, v - rows * 0.08) - t * 1.6);
-          const n = (val + 4) / 8;
-          if (n < 0.46) continue;
-          const norm = Math.min(1, (n - 0.46) / 0.54);
-          const idx = Math.min(shortRamp.length - 1, Math.floor(norm * shortRamp.length));
-          const chOut = shortRamp[idx];
-          if (chOut === ' ') continue;
-          const alpha = 0.05 + norm * 0.24;
-          ctx.fillStyle = norm > 0.65 ? `rgba(176,120,235,${alpha})` : `rgba(102,45,145,${alpha})`;
           ctx.fillText(chOut, x * cw, y * ch);
         }
       }
@@ -423,106 +379,190 @@
           if (fade < 0.08) continue;
           const c = rainChars[(x + y + d.seed + Math.floor(t * 4)) % rainChars.length];
           ctx.fillStyle = k === 0
-            ? `rgba(220,190,255,${Math.min(0.65, fade * 0.85)})`
-            : `rgba(102,45,145,${Math.min(0.45, fade * 0.55)})`;
+            ? `rgba(220,190,255,${Math.min(0.68, fade * 0.88)})`
+            : `rgba(102,45,145,${Math.min(0.48, fade * 0.58)})`;
           ctx.fillText(c, x * cw, y * ch);
         }
       }
     }
 
     function drawBlackHole() {
-      const aspect = cw / ch;
-      const cx = cols > 125 ? Math.min(cols * 0.84, cols * 0.5 + 540 / cw + 28) : cols * 0.74;
-      const cy = rows * 0.45;
-      const rShadow = Math.min(cols * 0.044, 8.8);
-      const tilt = 0.21;
-      const pulse = 1 + 0.045 * Math.sin(t * 2.9);
+      accB.fill(0);
+      accR.fill(0);
+      accG.fill(0);
+      accBl.fill(0);
 
-      for (let y = 0; y < rows; y++) {
-        for (let x = 0; x < cols; x++) {
-          const sx = (x - cx) * aspect;
-          const sy = y - cy;
-          const r = Math.hypot(sx, sy);
+      const pageRight = canvas.width * 0.5 + 540;
+      const rightGap = canvas.width - pageRight;
+      const pxBH = rightGap > 380
+        ? Math.min(82, rightGap * 0.115)
+        : Math.min(canvas.height * 0.09, Math.max(40, canvas.width * 0.042));
+      let cxPx;
+      if (rightGap > 380) {
+        cxPx = pageRight + rightGap * 0.5;
+      } else if (canvas.width > 960) {
+        cxPx = Math.min(canvas.width * 0.85, canvas.width - pxBH * 2.3);
+      } else {
+        cxPx = canvas.width * 0.5;
+      }
+      const cyPx = canvas.width > 960 ? canvas.height * 0.45 : canvas.height * 0.35;
 
-          const hash = Math.sin(x * 12.9898 + y * 78.233) * 43758.5453;
-          const frac = hash - Math.floor(hash);
+      const phase = ((t * 0.65) % 1.0 + 1.0) % 1.0;
+      const beat = Math.exp(-Math.pow((phase - 0.12) / 0.055, 2))
+        + 0.6 * Math.exp(-Math.pow((phase - 0.25) / 0.065, 2));
+      const rWorldBH = 0.25 * (1 + 0.045 * beat);
+      const camDist = 3.15;
+      const proj = (pxBH * camDist) / rWorldBH;
+      const pxHorizon = pxBH * (1 + 0.045 * beat);
+      const rE = pxHorizon * 1.16;
 
-          const frontBand = Math.abs(sy) < 0.75 && r < rShadow * 0.96
-            ? Math.exp(-Math.pow(sy / 0.42, 2)) * 0.92
-            : 0;
-          if (r < rShadow * 0.84 && frontBand === 0) continue;
+      const elev = 0.42 + 0.03 * Math.sin(t * 0.22);
+      const cosE = Math.cos(elev);
+      const sinE = Math.sin(elev);
+      const roll = -0.13 + 0.05 * Math.sin(t * 0.17);
+      const cr = Math.cos(roll);
+      const sr = Math.sin(roll);
 
-          const ang = Math.atan2(sy, sx);
-          const photon = r >= rShadow * 0.84
-            ? Math.exp(-Math.pow((r - rShadow * 0.97) / 0.58, 2)) * 1.05 * pulse
-            : 0;
+      for (let i = 0; i < NBH; i++) {
+        const r = bhR[i];
+        const a = bhAng[i] + t * bhOmega[i];
+        const px = r * Math.cos(a);
+        const py = bhZ[i];
+        const pz = r * Math.sin(a);
 
-          const upperBoost = sy < 0 ? 1.0 : 0.72;
-          const archDist = Math.abs(r - rShadow * 1.24);
-          const archMask = Math.pow(Math.max(0, Math.abs(Math.sin(ang))), 1.35);
-          const lensing = r >= rShadow * 0.88
-            ? Math.exp(-Math.pow(archDist / 0.95, 2)) * archMask * 0.84 * upperBoost
-            : 0;
+        const y1 = py * cosE - pz * sinE;
+        const z1 = py * sinE + pz * cosE;
+        const vx = px * cr - y1 * sr;
+        const vy = px * sr + y1 * cr;
+        const cz = camDist + z1;
+        if (cz < 0.35) continue;
 
-          const eqY = sy / tilt;
-          const eqR = Math.hypot(sx, eqY);
-          let disk = frontBand;
-          if (eqR > rShadow * 0.86 && eqR < rShadow * 2.15 && r >= rShadow * 0.88) {
-            const radial = Math.exp(-Math.pow((eqR - rShadow * 1.42) / (rShadow * 0.44), 2));
-            const diskAng = Math.atan2(eqY, sx);
-            const spiral = 0.62 + 0.38 * Math.sin(diskAng * 3.0 - eqR * 0.65 + t * 2.4);
-            disk = Math.max(disk, radial * spiral * 0.96);
+        let xPx = cxPx + (vx / cz) * proj;
+        let yPx = cyPx - (vy / cz) * proj;
+        let gain = 1.0;
+
+        const isSt = bhStar[i] === 1;
+        const dx = xPx - cxPx;
+        const dy = yPx - cyPx;
+        const dp = Math.hypot(dx, dy) + 1e-4;
+
+        if (isSt) {
+          if (dp < pxHorizon * 1.35) continue;
+          const tw = 0.4 + 0.6 * Math.sin(t * 2.2 + i);
+          const alpha = (0.16 + 0.26 * tw) * bhBri[i];
+          ctx.fillStyle = `rgba(${bhColR[i]},${bhColG[i]},${bhColB[i]},${alpha})`;
+          ctx.fillText(i % 5 === 0 ? '*' : '.', Math.round(xPx), Math.round(yPx));
+          continue;
+        }
+
+        if (z1 > 0 && dp < rE * 2.4) {
+          const dpLens = 0.5 * (dp + Math.sqrt(dp * dp + 4 * rE * rE * 0.92));
+          const ux = dx / dp;
+          let uy = dy / dp;
+          if (Math.abs(uy) < 0.28 && (i & 1) === 1) uy = -uy;
+          xPx = cxPx + ux * dpLens;
+          yPx = cyPx + uy * dpLens;
+          gain = 1.0 + 0.85 * Math.exp(-Math.pow((dpLens - rE) / (pxHorizon * 0.22), 2));
+        }
+
+        const c = Math.round(xPx / cw);
+        const row = Math.round(yPx / ch);
+        if (c < 0 || c >= cols || row < 0 || row >= rows) continue;
+
+        const doppler = 1.0 + 0.28 * Math.max(-1, Math.min(1, -vx / 0.7));
+        const depthScale = Math.max(0.45, Math.min(1.55, 2.2 / cz));
+        const w = bhBri[i] * gain * doppler * depthScale * 0.34;
+
+        const idx = row * cols + c;
+        accB[idx] += w;
+        accR[idx] += bhColR[i] * w;
+        accG[idx] += bhColG[i] * w;
+        accBl[idx] += bhColB[i] * w;
+      }
+
+      const ringEdge = pxHorizon * 1.01;
+      const lensArchR = pxHorizon * 1.18;
+      const ringSigma = Math.max(4.5, cw * 0.56);
+      const archSigma = Math.max(7.5, ch * 0.62);
+      const cutIn = pxHorizon * 0.86;
+      const cutOut = pxHorizon * 0.99;
+
+      const minR = Math.max(0, Math.floor((cyPx - pxHorizon * 3.2) / ch));
+      const maxR = Math.min(rows - 1, Math.ceil((cyPx + pxHorizon * 3.2) / ch));
+      const minC = Math.max(0, Math.floor((cxPx - pxHorizon * 4.2) / cw));
+      const maxC = Math.min(cols - 1, Math.ceil((cxPx + pxHorizon * 4.2) / cw));
+
+      for (let y = minR; y <= maxR; y++) {
+        for (let x = minC; x <= maxC; x++) {
+          const idx = y * cols + x;
+          const dx = x * cw - cxPx;
+          const dy = y * ch - cyPx;
+          const dist = Math.hypot(dx, dy);
+
+          if (dist < cutOut) {
+            const kt = Math.max(0, Math.min(1, (dist - cutIn) / (cutOut - cutIn)));
+            const sc = kt * kt * (3 - 2 * kt);
+            accB[idx] *= sc;
+            accR[idx] *= sc;
+            accG[idx] *= sc;
+            accBl[idx] *= sc;
           }
 
-          const doppler = 1.0 + 0.28 * (-sx / Math.max(r, 1));
-          const isStar = r > rShadow * 1.55 && frac > 0.994;
-          const bhLum = Math.min(1, (photon + lensing + disk * 1.12) * doppler);
-
-          if (bhLum >= 0.09) {
-            const idx = Math.min(ramp.length - 1, Math.floor(bhLum * ramp.length));
-            const chOut = ramp[idx];
-            if (chOut !== ' ') {
-              const alpha = Math.min(0.9, 0.16 + bhLum * 0.74);
-              if (bhLum > 0.76) {
-                ctx.fillStyle = sx < 0
-                  ? `rgba(255,222,184,${alpha})`
-                  : `rgba(222,175,255,${alpha})`;
-              } else if (bhLum > 0.42) {
-                ctx.fillStyle = sx < 0
-                  ? `rgba(214,132,245,${alpha})`
-                  : `rgba(162,92,230,${alpha})`;
-              } else {
-                ctx.fillStyle = `rgba(102,45,145,${alpha})`;
-              }
-              ctx.fillText(chOut, x * cw, y * ch);
-              continue;
+          if (dist > pxHorizon * 0.84) {
+            const ang = Math.atan2(dy, dx);
+            const shimmer = 1 + 0.06 * Math.sin(3 * ang + t * 2.4);
+            const ringProf = Math.exp(-Math.pow((dist - ringEdge) / ringSigma, 2))
+              * (1.08 + 0.48 * beat) * shimmer;
+            const vertW = Math.pow(Math.abs(Math.sin(ang)), 1.45);
+            const archProf = Math.exp(-Math.pow((dist - lensArchR) / archSigma, 2)) * vertW * 0.58;
+            const add = ringProf + archProf;
+            if (add > 0.02) {
+              const dBoost = 1 + 0.16 * Math.max(-1, Math.min(1, -dx / Math.max(1, pxHorizon)));
+              accB[idx] += add * dBoost;
+              accR[idx] += (252 * ringProf + 215 * archProf) * dBoost;
+              accG[idx] += (206 * ringProf + 135 * archProf) * dBoost;
+              accBl[idx] += (166 * ringProf + 245 * archProf) * dBoost;
             }
           }
-          if (isStar) {
-            const tw = 0.45 + 0.55 * Math.sin(t * 2 + x);
-            ctx.fillStyle = `rgba(210,180,248,${0.25 + tw * 0.35})`;
-            ctx.fillText(frac > 0.998 ? '*' : '.', x * cw, y * ch);
-          }
+        }
+      }
+
+      smoothB.set(accB);
+      for (let y = 0; y < rows; y++) {
+        for (let x = 0; x < cols; x++) {
+          const idx = y * cols + x;
+          const raw = smoothB[idx];
+          if (raw < 0.045) continue;
+
+          const tone = (raw / (1 + 0.45 * raw)) * 1.1;
+          const li = Math.pow(Math.min(1, tone), 0.76);
+          const dith = bayer[((y & 1) << 1) | (x & 1)] - 0.375;
+          const rIdx = Math.max(0, Math.min(ramp.length - 1, Math.floor((li + dith * 0.04) * (ramp.length - 1))));
+          const chOut = ramp[rIdx];
+          if (chOut === ' ') continue;
+
+          const crVal = Math.min(255, Math.round(accR[idx] / raw));
+          const cgVal = Math.min(255, Math.round(accG[idx] / raw));
+          const cbVal = Math.min(255, Math.round(accBl[idx] / raw));
+          const alpha = Math.min(0.92, 0.14 + li * 0.78);
+          ctx.fillStyle = `rgba(${crVal},${cgVal},${cbVal},${alpha})`;
+          ctx.fillText(chOut, x * cw, y * ch);
         }
       }
     }
 
-    const renderers = [
-      drawCurrentRing,
-      drawNebulaStars,
-      drawTorus,
-      drawCyberGrid,
-      drawLiquidWave,
-      drawHexRain,
-      drawBlackHole
-    ];
+    const renderers = {
+      0: drawCurrentRing,
+      1: drawBlackHole,
+      2: drawHexRain
+    };
 
     let lastFrame = 0;
     function tick(now) {
       requestAnimationFrame(tick);
       if (now - lastFrame < 33) return;
       lastFrame = now;
-      t += 0.032;
+      t += 0.033;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       const fn = renderers[mode] || drawBlackHole;
       fn();
@@ -531,7 +571,9 @@
 
     const shBtns = document.querySelectorAll('.sh-btn');
     function setMode(m) {
-      mode = Number(m);
+      const k = Number(m);
+      if (!renderers[k]) return;
+      mode = k;
       shBtns.forEach((b) => b.classList.toggle('active', Number(b.dataset.mode) === mode));
     }
     shBtns.forEach((b) => b.addEventListener('click', () => setMode(b.dataset.mode)));
@@ -539,7 +581,7 @@
 
     document.addEventListener('keydown', (e) => {
       if (document.activeElement && document.activeElement.id === 'cmdInput') return;
-      if (['0', '1', '2', '3', '4', '5', '6'].includes(e.key)) setMode(e.key);
+      if (['0', '1', '2'].includes(e.key)) setMode(e.key);
     });
 
     const log = document.getElementById('log');
