@@ -233,6 +233,16 @@ a {
   z-index: 10;
 }
 
+.hero-sub {
+  margin-top: 1rem;
+  font-size: clamp(0.95rem, 1.8vw, 1.15rem);
+  font-weight: 400;
+  color: #6b7280;
+  letter-spacing: 0.02em;
+  position: relative;
+  z-index: 10;
+}
+
 .container {
   max-width: 56rem;
   margin: 0 auto;
@@ -303,7 +313,7 @@ a {
   transform: translateY(0.5rem);
   transition: all 0.3s ease;
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
-  border: 2px solid #413e11;
+  border: 1px solid rgba(255, 255, 255, 0.15);
 }
 
 .card:hover .hover-tip {
@@ -403,14 +413,15 @@ a {
 
 .white-tag {
   display: inline-block;
-  padding: 0.25rem 1rem;
-  background: #ffffff;
-  color: #000000;
-  font-weight: 700;
-  font-size: 0.72rem;
-  border-radius: 2px;
+  padding: 0.32rem 0.9rem;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #e5e7eb;
+  font-weight: 600;
+  font-size: 0.78rem;
+  border-radius: 9999px;
   margin-bottom: 1.5rem;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.03em;
 }
 
 .about-line {
@@ -432,12 +443,12 @@ a {
 }
 
 .pill {
-  padding: 0.5rem 1.25rem;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid #413e11;
+  padding: 0.48rem 1.15rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 9999px;
-  font-size: 0.75rem;
-  color: #6b7280;
+  font-size: 0.78rem;
+  color: #a1a7b3;
 }
 
 .cap-grid {
