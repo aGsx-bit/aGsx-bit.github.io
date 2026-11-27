@@ -175,10 +175,9 @@ a {
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 9999px;
   color: #ffffff;
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.04em;
   transition: all 0.3s ease;
 }
 
@@ -408,11 +407,10 @@ a {
   background: #ffffff;
   color: #000000;
   font-weight: 700;
-  font-size: 0.65rem;
+  font-size: 0.72rem;
   border-radius: 2px;
   margin-bottom: 1.5rem;
-  text-transform: uppercase;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.08em;
 }
 
 .about-line {
@@ -457,10 +455,9 @@ a {
 .cap-col h3 {
   color: #ffffff;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  font-size: 0.75rem;
-  opacity: 0.5;
+  letter-spacing: 0.04em;
+  font-size: 0.82rem;
+  opacity: 0.55;
   margin-bottom: 1.5rem;
 }
 
@@ -488,10 +485,9 @@ a {
   justify-content: center;
   gap: 1.25rem;
   margin-bottom: 1.25rem;
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   color: #6b7280;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0.03em;
 }
 
 .foot-links a:hover {
@@ -500,9 +496,8 @@ a {
 
 .copy {
   color: #4b5563;
-  font-size: 0.75rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
   position: relative;
   z-index: 10;
 }
