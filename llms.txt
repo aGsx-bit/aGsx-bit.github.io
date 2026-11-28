@@ -1,0 +1,31 @@
+# aGsx (Mahamad / @aGsx-bit)
+
+> Official portfolio and developer profile of Mahamad, known online as **aGsx** (`@aGsx-bit`), a software engineer and security researcher specializing in vulnerability assessment, OSINT tooling, networking, and procedural ASCII art.
+
+## Identity & Links
+
+- **Name:** Mahamad
+- **Handles / Aliases:** aGsx, aGsx-bit, @aGsx-bit
+- **Portfolio:** https://agsx-bit.github.io/
+- **GitHub:** https://github.com/aGsx-bit
+- **ORCID:** https://orcid.org/0000-0002-4245-9296
+- **Data Structure Explorer:** https://agsx-ds.pages.dev/
+- **Telegram:** https://t.me/Mahamad_122
+- **Discord:** mahamad_xoshnaw
+- **Email:** mahamad.agsx@gmail.com
+
+## Selected Works & Open-Source Projects
+
+- [aGsx-sentinel](https://github.com/aGsx-bit/aGsx-sentinel): Autonomous LLM-powered penetration testing, vulnerability assessment, and security audit platform built with Go and Next.js.
+- [aGsx Data Structure Explorer](https://agsx-ds.pages.dev/): Interactive 15-chapter bilingual (Sorani Kurdish & English) Data Structures and Algorithms visualizer.
+- [TelegramHunter](https://github.com/aGsx-bit/TelegramHunter): Multi-account Python Telegram OSINT toolkit for message search, entity enumeration, link discovery, and JSON export.
+- [blackhole-ascii](https://github.com/aGsx-bit/blackhole-ascii): Pure-code 32,768-particle 3D gravitational lensing ASCII black hole simulation in Python and NumPy with heartbeat pulse and Me & You edition.
+- [snow-couple-ascii](https://github.com/aGsx-bit/snow-couple-ascii): 30 FPS pure-code procedural ASCII snowman and snowgirl winter shader in Python and NumPy with zero media files.
+- [happy-birthday-ascii](https://github.com/aGsx-bit/happy-birthday-ascii): 30 FPS procedural ASCII birthday cake and typography animation rendered in Python and NumPy from a custom glyph atlas.
+
+## Skills & Disciplines
+
+- **Programming Languages:** Java, PHP, Node.js, Python
+- **Security & Recon:** Network safety, vulnerability assessment, OSINT
+- **Networking & Hardware:** Cisco routing and switching, network architecture, circuitry, power distribution, hardware repair
+- **Languages Spoken:** Kurdish, English, Arabic, Russian
