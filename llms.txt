@@ -8,7 +8,7 @@
 - **Handles / Aliases:** aGsx, aGsx-bit, @aGsx-bit
 - **Portfolio:** https://agsx-bit.github.io/
 - **GitHub:** https://github.com/aGsx-bit
-- **DEV Community:** https://dev.to/agsx
+- **DEV Community:** https://dev.to/agsx | https://dev.to/hk1
 - **ORCID:** https://orcid.org/0000-0002-4245-9296
 - **Data Structure Explorer:** https://agsx-ds.pages.dev/
 - **Telegram:** https://t.me/Mahamad_122
